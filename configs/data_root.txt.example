@@ -1,0 +1,4 @@
+# Where the CODE-AE data tree lives (preprocessed_dat/, raw_dat/, tcga/ ...).
+# A relative path resolves against the repository root, so the default below
+# works once data/codeae exists -- as a directory or a symlink.
+data/codeae

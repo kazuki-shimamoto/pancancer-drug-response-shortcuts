@@ -1,0 +1,43 @@
+# Attribution and licensing
+
+This repository is licensed under Creative Commons Attribution-NonCommercial
+4.0 International (CC BY-NC 4.0); the full text is in LICENSE.
+
+CC BY-NC 4.0 was chosen because the work builds on CODE-AE, which is released
+under the same licence. Its NonCommercial condition carries over to anything
+derived from it.
+
+
+## CODE-AE (He et al., Nature Machine Intelligence 4, 879-892, 2022)
+
+    https://doi.org/10.1038/s42256-022-00541-0
+
+`src/codeae_upstream/` holds twelve files copied from CODE-AE without any
+modification; `src/codeae_upstream/CHECKSUMS.sha256` lets you verify that.
+Copyright remains with the CODE-AE authors, and their LICENSE is kept alongside
+the code in that directory.
+
+Files elsewhere in this repository that derive from CODE-AE say so in their
+module docstring, as `DERIVED FROM <the original file>`. Files written for this
+study say `NEW CODE (not part of CODE-AE)`. The mapping is listed in
+PROVENANCE.md.
+
+
+## TRANSACT and VAEN
+
+`external_methods/` contains implementations written for this study from the
+published descriptions of two methods. They do not incorporate code from either
+project's own release:
+
+    TRANSACT  Mourragui et al., PNAS 118(49), e2106682118 (2021)
+    VAEN      Jia et al., Nature Communications 12, 1740 (2021)
+
+Please cite the original papers when referring to those methods.
+
+
+## Data
+
+No data is distributed here. The expression matrices, drug-response tables and
+patient cohorts the code reads come from CCLE/DepMap, GDSC, TCGA (via UCSC
+Xena) and CTR-DB, each under its own terms. README.md says where each tree goes
+under `data/`.

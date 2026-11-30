@@ -1,0 +1,5 @@
+# What this study adds to the CODE-AE side: ctr_db/ (the eleven CTR-DB patient
+# cohorts) and gene_expr_<drug>_each_cancer/ (CCLE expression grouped by cancer
+# type). Kept separate from CODE-AE's own data root so that tree is never
+# written into. Copy to codeae_extra_root.txt, or export CODEAE_EXTRA_DATA_ROOT.
+/path/to/codeae_extra

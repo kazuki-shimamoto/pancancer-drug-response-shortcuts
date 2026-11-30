@@ -1,0 +1,5 @@
+# Path to the study's original working tree -- the directory holding the
+# per-model runs a1..p5 and the b1/data tree. Only needed for the verification
+# tests and the archive comparisons, not for training or scoring.
+# Copy to archive_root.txt and edit, or export CODEAE_ARCHIVE instead.
+/path/to/codeae_proposed_method

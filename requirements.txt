@@ -1,0 +1,22 @@
+# The published results were produced in the `codeae` Docker image, not from
+# this file. Versions below are the ones measured in that image -- see
+# docker/Dockerfile. Use this only when running on a host outside the container
+# (which is how the analysis and plotting scripts were run).
+#
+#   codeae -> Python 3.10.12, torch 2.3.0a0+nv24.04, CUDA 12.4.1
+#
+torch>=2.0
+numpy>=1.24
+pandas>=1.5
+scipy>=1.10
+matplotlib>=3.8
+
+# scikit-learn: the image has 1.2.0, where the vendored CODE-AE call
+# `precision_recall_curve(probas_pred=...)` is still valid. That keyword was
+# renamed in 1.5 and removed in 1.7, so on newer hosts
+# src/upstream_compat/sklearn_legacy.py patches it back in. Both work.
+scikit-learn>=1.2
+
+# seaborn is NOT in the codeae image. It is needed only by the plotting scripts,
+# which were run on the host. Training and the statistics run without it.
+seaborn>=0.11

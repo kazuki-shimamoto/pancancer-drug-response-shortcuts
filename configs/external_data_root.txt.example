@@ -1,0 +1,4 @@
+# Data tree used by TRANSACT and VAEN (section 3.3), holding unified_expr/,
+# Cell-Line/gdsc_by_drug/ and GEO_for_test/. Separate from CODE-AE's data root.
+# Copy to external_data_root.txt, or export EXTERNAL_DATA_ROOT.
+/path/to/dataset

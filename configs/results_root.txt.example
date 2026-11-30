@@ -1,0 +1,4 @@
+# Path to the directory holding per-run result folders (a1..a5, b1..b5, ...).
+# Copy this file to results_root.txt and edit.
+# Overridden by the CODEAE_RESULTS_ROOT environment variable.
+/path/to/results
