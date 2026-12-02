@@ -1,22 +1,26 @@
-# The published results were produced in the `codeae` Docker image, not from
-# this file. Versions below are the ones measured in that image -- see
-# docker/Dockerfile. Use this only when running on a host outside the container
-# (which is how the analysis and plotting scripts were run).
+# The host environment: analysis, plotting, and the TRANSACT and VAEN runs.
+# Training and scoring for CODE-AE run in the `codeae` container instead,
+# whose versions are pinned in docker/Dockerfile; the two environments differ
+# and are not interchangeable.
 #
-#   codeae -> Python 3.10.12, torch 2.3.0a0+nv24.04, CUDA 12.4.1
-#
-torch>=2.0
-numpy>=1.24
-pandas>=1.5
-scipy>=1.10
-matplotlib>=3.8
+# Versions are those that produced the published results, under Python 3.13.11.
 
-# scikit-learn: the image has 1.2.0, where the vendored CODE-AE call
+numpy==2.1.3
+pandas==3.0.0
+scipy==1.16.3
+scikit-learn==1.7.2
+matplotlib==3.10.6
+seaborn==0.13.2
+
+# VAEN builds its autoencoders in Keras.
+tensorflow==2.20.0
+
+# Needed by analysis/vaen_representation/codeae_shared_code.py and
+# tests/verify_evaluation.py, which rebuild CODE-AE's autoencoders from their
+# saved checkpoints on the host.
+torch==2.5.0+cu118
+
+# scikit-learn: the container has 1.2.0, where the vendored CODE-AE call
 # `precision_recall_curve(probas_pred=...)` is still valid. That keyword was
-# renamed in 1.5 and removed in 1.7, so on newer hosts
-# src/upstream_compat/sklearn_legacy.py patches it back in. Both work.
-scikit-learn>=1.2
-
-# seaborn is NOT in the codeae image. It is needed only by the plotting scripts,
-# which were run on the host. Training and the statistics run without it.
-seaborn>=0.11
+# renamed in 1.5 and removed in 1.7, so at the version pinned above
+# src/upstream_compat/sklearn_legacy.py patches it back in.

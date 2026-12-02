@@ -22,7 +22,13 @@
 FROM nvcr.io/nvidia/pytorch:24.04-py3
 
 RUN apt-get update && apt-get install -y build-essential && rm -rf /var/lib/apt/lists/*
-RUN pip install pandas numpy scikit-learn xgboost
+RUN pip install --no-cache-dir \
+      numpy==1.24.4 \
+      pandas==1.5.3 \
+      scikit-learn==1.2.0 \
+      scipy==1.12.0 \
+      matplotlib==3.8.4 \
+      xgboost==2.0.3
 
 # Uncomment to run the plotting scripts inside the container as well.
 # The published figures were produced on the host, so this is left off to keep

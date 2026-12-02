@@ -41,7 +41,7 @@ Training runs in a CUDA container; analysis and plotting run on the host.
 
 ```bash
 docker build -t codeae docker/     # Python 3.10, torch 2.3, CUDA 12.4
-pip install -r requirements.txt           # host, for analysis
+pip install -r requirements.txt           # host, analysis, plotting, TRANSACT and VAEN
 ```
 
 `scripts/run_in_container.sh` wraps `docker run` with the flags the image needs
@@ -224,8 +224,7 @@ python analysis/compare_cellline_auroc.py --model all --filtered                
 
 ### 5. Other methods (manuscript section 3.3)
 
-TRANSACT needs only scikit-learn; VAEN needs TensorFlow/Keras, from
-`external_methods/vaen/requirements_vaen.txt`.
+Both run on the host, from `requirements.txt`; VAEN needs the TensorFlow it pins.
 
 Figures 4 and 5 show five independent runs of every arm, because a single run
 of either method is one draw: TRANSACT picks its kernel bandwidth off a grid,
